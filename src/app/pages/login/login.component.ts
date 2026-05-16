@@ -11,11 +11,11 @@ import { AuthService } from '../../services/auth.service';
   selector: 'app-login',
   standalone: true,
   imports: [
-    CommonModule, 
-    ReactiveFormsModule, 
-    MatCardModule, 
-    MatInputModule, 
-    MatButtonModule, 
+    CommonModule,
+    ReactiveFormsModule,
+    MatCardModule,
+    MatInputModule,
+    MatButtonModule,
     MatIconModule
   ],
   templateUrl: './login.component.html',
@@ -24,7 +24,7 @@ import { AuthService } from '../../services/auth.service';
 export class LoginComponent {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
-  
+
   hidePassword = true;
   errorMensaje = '';
 
@@ -39,7 +39,7 @@ export class LoginComponent {
       if (this.authService.login(usuario, contrasena)) {
         this.errorMensaje = '';
       } else {
-        this.errorMensaje = 'Credenciales incorrectas. (Usa: admin / 12345)';
+        this.errorMensaje = 'Credenciales incorrectas.';
       }
     }
   }
