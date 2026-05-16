@@ -1,0 +1,113 @@
+<div class="page-container">
+      <div class="header-section">
+        <h1 class="page-title">Gestión de Docentes</h1>
+        <p class="page-subtitle">Administra los profesores y sus especialidades</p>
+      </div>
+
+      <div class="content-grid">
+        <mat-card class="form-card glass">
+          <mat-card-header>
+            <mat-card-title>{{ editMode ? 'Editar Docente' : 'Nuevo Docente' }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <form [formGroup]="docenteForm" (ngSubmit)="onSubmit()" class="form-content">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Nombre Completo</mat-label>
+                <input matInput formControlName="nombre">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Especialidad</mat-label>
+                <input matInput formControlName="especialidad">
+              </mat-form-field>
+
+              <div class="row-fields">
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Teléfono</mat-label>
+                  <input matInput formControlName="telefono">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Estado</mat-label>
+                  <mat-select formControlName="estado">
+                    <mat-option value="Activo">Activo</mat-option>
+                    <mat-option value="Inactivo">Inactivo</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-actions">
+                <button mat-button type="button" (click)="resetForm()">Cancelar</button>
+                <button mat-raised-button color="primary" type="submit" [disabled]="docenteForm.invalid">
+                  {{ editMode ? 'Actualizar' : 'Guardar' }}
+                </button>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="table-card">
+          <mat-card-header class="table-header">
+            <mat-card-title>Lista de Docentes</mat-card-title>
+            <mat-form-field appearance="outline" class="search-field">
+              <mat-label>Buscar...</mat-label>
+              <mat-icon matPrefix>search</mat-icon>
+              <input matInput (keyup)="applyFilter($event)">
+            </mat-form-field>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <div class="table-responsive">
+              <table mat-table [dataSource]="filteredDocentes" class="mat-elevation-z0">
+                <ng-container matColumnDef="nombre">
+                  <th mat-header-cell *matHeaderCellDef> Docente </th>
+                  <td mat-cell *matCellDef="let element"> 
+                    <div class="user-cell">
+                      <div class="avatar-small alt-color">{{ element.nombre.charAt(0) }}</div>
+                      <span>{{element.nombre}}</span>
+                    </div>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="especialidad">
+                  <th mat-header-cell *matHeaderCellDef> Especialidad </th>
+                  <td mat-cell *matCellDef="let element"> {{element.especialidad}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="telefono">
+                  <th mat-header-cell *matHeaderCellDef> Teléfono </th>
+                  <td mat-cell *matCellDef="let element"> {{element.telefono}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="estado">
+                  <th mat-header-cell *matHeaderCellDef> Estado </th>
+                  <td mat-cell *matCellDef="let element">
+                    <span class="status-badge" [class.active]="element.estado === 'Activo'">
+                      {{element.estado}}
+                    </span>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="acciones">
+                  <th mat-header-cell *matHeaderCellDef class="text-right"> Acciones </th>
+                  <td mat-cell *matCellDef="let element" class="text-right">
+                    <button mat-icon-button color="primary" (click)="editItem(element)" title="Editar">
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button color="warn" (click)="deleteItem(element.id)" title="Eliminar">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+              </table>
+              <div *ngIf="filteredDocentes.length === 0" class="no-data">
+                No hay docentes registrados.
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>

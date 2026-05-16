@@ -1,0 +1,84 @@
+<div class="dashboard-container">
+      <div class="header-section">
+        <h1 class="page-title">Dashboard General</h1>
+        <p class="page-subtitle">Resumen de la plataforma académica</p>
+      </div>
+
+      <div class="stats-grid">
+        <mat-card class="stat-card" style="border-left: 4px solid var(--primary-color);">
+          <mat-card-content class="stat-content">
+            <div class="stat-info">
+              <span class="stat-title">Estudiantes</span>
+              <h2 class="stat-value">{{ totalEstudiantes }}</h2>
+            </div>
+            <div class="stat-icon-wrapper" style="background: rgba(37, 99, 235, 0.1); color: var(--primary-color);">
+              <mat-icon>people</mat-icon>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card" style="border-left: 4px solid var(--success);">
+          <mat-card-content class="stat-content">
+            <div class="stat-info">
+              <span class="stat-title">Docentes</span>
+              <h2 class="stat-value">{{ totalDocentes }}</h2>
+            </div>
+            <div class="stat-icon-wrapper" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
+              <mat-icon>badge</mat-icon>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card" style="border-left: 4px solid var(--warning);">
+          <mat-card-content class="stat-content">
+            <div class="stat-info">
+              <span class="stat-title">Cursos</span>
+              <h2 class="stat-value">{{ totalCursos }}</h2>
+            </div>
+            <div class="stat-icon-wrapper" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
+              <mat-icon>class</mat-icon>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card" style="border-left: 4px solid #8b5cf6;">
+          <mat-card-content class="stat-content">
+            <div class="stat-info">
+              <span class="stat-title">Matrículas</span>
+              <h2 class="stat-value">{{ totalMatriculas }}</h2>
+            </div>
+            <div class="stat-icon-wrapper" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+              <mat-icon>how_to_reg</mat-icon>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="charts-grid">
+        <mat-card class="chart-card">
+          <mat-card-header>
+            <mat-card-title>Estudiantes por Curso</mat-card-title>
+          </mat-card-header>
+          <mat-card-content class="chart-wrapper">
+            <canvas baseChart
+              [data]="barChartData"
+              [options]="barChartOptions"
+              [type]="'bar'">
+            </canvas>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="chart-card">
+          <mat-card-header>
+            <mat-card-title>Asistencia Semanal</mat-card-title>
+          </mat-card-header>
+          <mat-card-content class="chart-wrapper">
+            <canvas baseChart
+              [data]="pieChartData"
+              [options]="pieChartOptions"
+              [type]="'doughnut'">
+            </canvas>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>

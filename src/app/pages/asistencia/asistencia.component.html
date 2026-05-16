@@ -1,0 +1,109 @@
+<div class="page-container">
+      <div class="header-section">
+        <h1 class="page-title">Asistencia</h1>
+        <p class="page-subtitle">Registro de asistencia diaria por estudiante</p>
+      </div>
+
+      <div class="content-grid">
+        <mat-card class="form-card glass">
+          <mat-card-header>
+            <mat-card-title>Registrar Asistencia</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <form [formGroup]="asistenciaForm" (ngSubmit)="onSubmit()" class="form-content">
+              
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Fecha</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="fecha">
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Estudiante</mat-label>
+                <mat-select formControlName="estudianteId">
+                  <mat-option *ngFor="let est of estudiantes" [value]="est.id">
+                    {{ est.nombre }} {{ est.apellido }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Curso</mat-label>
+                <mat-select formControlName="cursoId">
+                  <mat-option *ngFor="let cur of cursos" [value]="cur.id">
+                    {{ cur.nombre }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Estado</mat-label>
+                <mat-select formControlName="estado">
+                  <mat-option value="Presente">Presente</mat-option>
+                  <mat-option value="Ausente">Ausente</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <div class="form-actions">
+                <button mat-button type="button" (click)="asistenciaForm.reset({ estado: 'Presente', fecha: today })">Limpiar</button>
+                <button mat-raised-button color="primary" type="submit" [disabled]="asistenciaForm.invalid">
+                  Registrar
+                </button>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="table-card">
+          <mat-card-header class="table-header">
+            <mat-card-title>Registro de Asistencias</mat-card-title>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <div class="table-responsive">
+              <table mat-table [dataSource]="asistenciasList" class="mat-elevation-z0">
+                <ng-container matColumnDef="fecha">
+                  <th mat-header-cell *matHeaderCellDef> Fecha </th>
+                  <td mat-cell *matCellDef="let element"> {{element.fecha | date:'shortDate'}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="estudiante">
+                  <th mat-header-cell *matHeaderCellDef> Estudiante </th>
+                  <td mat-cell *matCellDef="let element"> {{element.estudianteNombre}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="curso">
+                  <th mat-header-cell *matHeaderCellDef> Curso </th>
+                  <td mat-cell *matCellDef="let element"> {{element.cursoNombre}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="estado">
+                  <th mat-header-cell *matHeaderCellDef> Estado </th>
+                  <td mat-cell *matCellDef="let element">
+                    <span class="status-badge" [class.presente]="element.estado === 'Presente'" [class.ausente]="element.estado === 'Ausente'">
+                      {{element.estado}}
+                    </span>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="acciones">
+                  <th mat-header-cell *matHeaderCellDef class="text-right"> Acciones </th>
+                  <td mat-cell *matCellDef="let element" class="text-right">
+                    <button mat-icon-button color="warn" (click)="deleteItem(element.id)" title="Eliminar registro">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+              </table>
+              <div *ngIf="asistenciasList.length === 0" class="no-data">
+                No hay registros de asistencia.
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>

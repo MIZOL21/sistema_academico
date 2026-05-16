@@ -1,0 +1,20 @@
+.page-container { display: flex; flex-direction: column; gap: 24px; }
+    .header-section { margin-bottom: 8px; }
+    .page-title { font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin: 0 0 4px 0; }
+    .page-subtitle { color: var(--text-muted); margin: 0; }
+    .content-grid { display: grid; grid-template-columns: 350px 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 992px) { .content-grid { grid-template-columns: 1fr; } }
+    .form-card { position: sticky; top: 90px; }
+    .form-content { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .full-width { width: 100%; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .table-header { margin-bottom: 16px; }
+    .table-responsive { overflow-x: auto; }
+    table { width: 100%; }
+    .text-right { text-align: right; }
+    
+    .status-badge { padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+    .status-badge.aprobado { background-color: rgba(16, 185, 129, 0.1); color: var(--success); }
+    .status-badge.reprobado { background-color: rgba(239, 68, 68, 0.1); color: var(--danger); }
+    
+    .no-data { padding: 32px; text-align: center; color: var(--text-muted); font-style: italic; }

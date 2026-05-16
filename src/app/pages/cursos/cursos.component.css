@@ -1,0 +1,97 @@
+.page-container { display: flex; flex-direction: column; gap: 24px; }
+    .header-section { margin-bottom: 8px; }
+    .page-title { font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin: 0 0 4px 0; }
+    .page-subtitle { color: var(--text-muted); margin: 0; }
+    .content-grid { display: grid; grid-template-columns: 350px 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 992px) { .content-grid { grid-template-columns: 1fr; } }
+    .form-card { position: sticky; top: 90px; }
+    .form-content { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .full-width { width: 100%; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    
+    .course-card {
+      overflow: hidden;
+      border-radius: var(--border-radius-lg);
+      transition: var(--transition);
+    }
+    
+    .course-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .course-header {
+      height: 100px;
+      display: flex;
+      justify-content: space-between;
+      padding: 16px;
+      color: white;
+    }
+
+    .course-icon {
+      background: rgba(255, 255, 255, 0.2);
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .course-actions {
+      display: flex;
+      gap: 4px;
+    }
+    
+    .course-actions button {
+      color: white;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .course-content {
+      padding: 24px 20px !important;
+      position: relative;
+    }
+
+    .course-badge {
+      position: absolute;
+      top: -14px;
+      right: 20px;
+      background: var(--white);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      color: var(--primary-color);
+    }
+
+    .course-content h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      color: var(--text-dark);
+    }
+
+    .course-teacher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .course-teacher mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+
+    .no-data { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--text-muted); font-style: italic; }

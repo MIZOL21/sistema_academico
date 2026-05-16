@@ -1,0 +1,50 @@
+<div class="login-wrapper">
+      <div class="login-container">
+        
+        <div class="login-image-section">
+          <div class="image-overlay">
+            <h1>Sistema Académico</h1>
+            <p>Plataforma moderna para la gestión universitaria 2025</p>
+          </div>
+        </div>
+        
+        <div class="login-form-section">
+          <div class="form-header">
+            <h2>Bienvenido</h2>
+            <p>Ingresa tus credenciales para continuar</p>
+          </div>
+          
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="form-content">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Usuario</mat-label>
+              <mat-icon matPrefix>person</mat-icon>
+              <input matInput formControlName="usuario" placeholder="Ej: admin">
+              <mat-error *ngIf="loginForm.get('usuario')?.hasError('required')">
+                El usuario es requerido
+              </mat-error>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Contraseña</mat-label>
+              <mat-icon matPrefix>lock</mat-icon>
+              <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="contrasena">
+              <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+                <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+              <mat-error *ngIf="loginForm.get('contrasena')?.hasError('required')">
+                La contraseña es requerida
+              </mat-error>
+            </mat-form-field>
+            
+            <div *ngIf="errorMensaje" class="error-message">
+              {{ errorMensaje }}
+            </div>
+            
+            <button mat-raised-button color="primary" type="submit" class="submit-btn" [disabled]="loginForm.invalid">
+              Ingresar
+            </button>
+          </form>
+        </div>
+        
+      </div>
+    </div>
